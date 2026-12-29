@@ -1,0 +1,9 @@
+pipeline_scripts/*
+pipeline_build_logs/*
+.vscode/*
+
+# Bazel symlinks — point into the local cache, machine-specific
+/bazel-*
+
+# Protobuf generated files
+**/definiton/gen/

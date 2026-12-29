@@ -1,0 +1,31 @@
+# TODO: Deprecate it and move it into one application.yaml
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER:}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: ${DB_DIALECT:}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://${AUTH_HOST}:${AUTH_PORT}/realms/SpringBootRealm
+          jwk-set-uri: http://${AUTH_HOST}:${AUTH_PORT}/realms/SpringBootRealm/protocol/openid-connect/certs
+
+feature-flags:
+  provider:
+    uri: ${FEATURE_PROVIDER_URI:}
+
+logging:
+  level:
+    org.springframework.jdbc.datasource: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

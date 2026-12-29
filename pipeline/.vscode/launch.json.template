@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Pipeline: Local",
+      "request": "launch",
+      "mainClass": "com.autobuild.pipeline.PipelineApplication",
+      "projectName": "pipeline",
+      "console": "internalConsole",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "default,sqlite"
+      }
+    },
+    {
+      "type": "java",
+      "name": "Pipeline: Local Basic Auth",
+      "request": "launch",
+      "mainClass": "com.autobuild.pipeline.PipelineApplication",
+      "projectName": "pipeline",
+      "console": "internalConsole",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "basicAuth,sqlite"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json
+
+services:
+  mysql-db:
+    networks:
+      - loki
+
+  auth-service:
+    environment:
+      KC_TRACING_ENABLED: "true"
+      KC_TRACING_ENDPOINT: http://alloy:4317
+      KC_TRACING_PROTOCOL: grpc
+    networks:
+      - loki
+    depends_on:
+      alloy:
+        condition: service_started
+
+  pipeline-app:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_SDK_DISABLED: false
+    networks:
+      - loki
+      - prometheus
+    depends_on:
+      alloy:
+        condition: service_started
